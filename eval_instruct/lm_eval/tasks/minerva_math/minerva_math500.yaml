@@ -1,0 +1,25 @@
+task: minerva_math500
+dataset_name: default
+dataset_path: HuggingFaceH4/MATH-500
+training_split: null
+test_split: test
+
+tag:
+  - math_word_problems
+process_docs: !function utils_500.process_docs
+output_type: generate_until
+doc_to_text: !function utils_500.doc_to_text
+process_results: !function utils_500.process_results
+doc_to_target: "{{answer if few_shot is undefined else solution}}"
+metric_list:
+  - metric: klass_match
+    aggregation: mean
+    higher_is_better: true
+  - metric: math_verify
+    aggregation: mean
+    higher_is_better: true
+num_fewshot: 0
+metadata:
+  version: 2.0
+dataset_kwargs:
+  trust_remote_code: true
